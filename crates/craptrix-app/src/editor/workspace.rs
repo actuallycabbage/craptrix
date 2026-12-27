@@ -20,6 +20,7 @@ use super::{
     edit,
     fields::{at_right, drag, heading, section, stack, title},
     rig::State,
+    style,
 };
 use crate::engine::{CONNECTED, lock};
 
@@ -147,7 +148,7 @@ struct Problem {
 }
 
 /// How wide the lists on the left are to begin with.
-const LIST: f32 = 210.0;
+const LIST: f32 = 220.0;
 
 /// Goes on above the canvas, so that things there have the same place in every
 /// workspace, whatever is above the list.
@@ -236,14 +237,19 @@ impl Editor {
     // --- What stays the same everywhere
 
     pub(super) fn workspace_tabs(&mut self, ui: &mut Ui) {
-        for workspace in Workspace::ALL {
-            let name = RichText::new(workspace.name()).size(15.0);
-            let keys = ui.ctx().format_shortcut(&workspace.shortcut());
-            let tab = ui.selectable_label(self.workspace == workspace, name);
-            if tab.on_hover_text(keys).clicked() {
-                self.go(workspace);
+        ui.scope(|ui| {
+            // Larger than what is inside of them.
+            ui.spacing_mut().button_padding = egui::vec2(12.0, 5.0);
+            ui.spacing_mut().item_spacing.x = 4.0;
+            for workspace in Workspace::ALL {
+                let name = style::medium(workspace.name()).size(15.0);
+                let keys = ui.ctx().format_shortcut(&workspace.shortcut());
+                let tab = ui.selectable_label(self.workspace == workspace, name);
+                if tab.on_hover_text(keys).clicked() {
+                    self.go(workspace);
+                }
             }
-        }
+        });
     }
 
     fn problems(&self) -> Vec<Problem> {
@@ -475,15 +481,20 @@ impl Editor {
                     .frame(egui::Frame::NONE.fill(ui.visuals().panel_fill))
                     .show(ui, |ui| self.list_nodes(ui));
                 Panel::right("inspector")
-                    .default_size(290.0)
+                    .default_size(300.0)
+                    .frame(style::panel(ui))
                     .show(ui, |ui| self.inspect_node(ui));
-                CentralPanel::default().show(ui, |ui| self.node_ports(ui));
+                CentralPanel::default()
+                    .frame(style::panel(ui))
+                    .show(ui, |ui| self.node_ports(ui));
             }
             Workspace::Patch => {
                 self.inspector_panel(ui);
                 match self.patch_view {
                     PatchView::Sheet => {
-                        CentralPanel::default().show(ui, |ui| self.sheet(ui));
+                        CentralPanel::default()
+                            .frame(style::panel(ui))
+                            .show(ui, |ui| self.sheet(ui));
                     }
                     PatchView::Universes => {
                         CentralPanel::no_frame().show(ui, |ui| self.show_universes(ui));
@@ -501,6 +512,7 @@ impl Editor {
                     Panel::bottom("position sheet")
                         .resizable(true)
                         .default_size(240.0)
+                        .frame(style::panel(ui))
                         .show(ui, |ui| self.sheet(ui));
                 }
                 CentralPanel::no_frame().show(ui, |ui| self.show_canvas(ui));
@@ -523,7 +535,8 @@ impl Editor {
             }
             Workspace::Show => {
                 Panel::right("running")
-                    .default_size(290.0)
+                    .default_size(300.0)
+                    .frame(style::panel(ui))
                     .show(ui, |ui| self.running(ui));
                 CentralPanel::no_frame().show(ui, |ui| self.show_live(ui));
             }
@@ -534,11 +547,12 @@ impl Editor {
         // Wide enough for whatever gets selected. If it had to grow, everything
         // beside it would move while it is being dragged.
         Panel::right("inspector")
-            .default_size(290.0)
+            .default_size(300.0)
+            .frame(style::panel(ui))
             .show(ui, |ui| {
                 if self.has_grids() {
                     self.universe_receivers(ui);
-                    ui.separator();
+                    style::divide(ui);
                 }
                 self.inspector(ui);
             });
@@ -558,7 +572,7 @@ impl Editor {
                 false => ("Blackout", ui.visuals().widgets.inactive.weak_bg_fill),
             };
             let size = egui::vec2(ui.available_width(), 44.0);
-            let button = Button::new(RichText::new(text).size(17.0)).fill(fill);
+            let button = Button::new(style::medium(text).size(14.0)).fill(fill);
             if ui.add_sized(size, button).on_hover_text("B").clicked() {
                 self.blackout = !self.blackout;
             }
@@ -613,7 +627,17 @@ impl Editor {
         };
         title(ui, "Master");
         ui.scope(|ui| {
-            ui.spacing_mut().slider_width = (ui.available_width() - 75.0).max(60.0);
+            // With exactly the room that the longest number takes. Any less, and the
+            // panel would grow to fit, again and again.
+            let font = egui::TextStyle::Button.resolve(ui.style());
+            let longest = ui
+                .painter()
+                .layout_no_wrap("100.0 %".to_owned(), font, Color32::WHITE);
+            let spacing = ui.spacing_mut();
+            let number = (longest.size().x + 2.0 * spacing.button_padding.x).ceil();
+            spacing.interact_size.x = number;
+            let room = number + spacing.item_spacing.x;
+            ui.spacing_mut().slider_width = (ui.available_width() - room).max(60.0);
             let mut percent = self.document.project.brightness * 100.0;
             let slider = egui::Slider::new(&mut percent, 0.0..=100.0)
                 // Looking at more than that from the file mustn't change it.

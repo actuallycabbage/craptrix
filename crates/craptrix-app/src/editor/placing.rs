@@ -16,6 +16,7 @@ use super::{
     fields::{add_labelled, choose, drag, number, primary, resized, stack, title},
     groups::{Draft, names},
     place::{Pose, Target, tidy_degrees, turn, unused_name},
+    style::bold,
 };
 
 const MM: f32 = 0.001;
@@ -72,7 +73,7 @@ impl Editor {
         let Some(mut placing) = self.placing.take() else {
             return;
         };
-        ui.strong(format!("Adding {}", placing.profile));
+        ui.label(bold(format!("Adding {}", placing.profile)));
         stack(ui, "placing options", |ui| {
             let modes: Vec<String> = match self.document.profiles.get(&placing.profile) {
                 Some(Ok(p)) => p.modes.iter().map(|m| m.name.clone()).collect(),

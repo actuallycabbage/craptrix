@@ -623,7 +623,7 @@ impl Editor {
             }
             _ => "",
         };
-        let text = RichText::new(format!("{title}{arrow}")).strong();
+        let text = super::style::bold(format!("{title}{arrow}"));
         let mut heading = ui.add(Button::new(text).frame(false));
         if !hint.is_empty() {
             heading = heading.on_hover_text(hint);

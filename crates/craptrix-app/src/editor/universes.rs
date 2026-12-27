@@ -25,6 +25,7 @@ use super::{
     groups::Draft,
     math::evaluate,
     nodes::{Receiver, receivers},
+    style::bold,
 };
 use crate::engine::lock;
 
@@ -33,7 +34,7 @@ const ROWS: u64 = CHANNELS / COLUMNS;
 const HEADER: f32 = 20.0;
 const GAP: f32 = 16.0;
 /// The height of a universe in the list, and the room for its number.
-const LINE: f32 = 22.0;
+const LINE: f32 = 24.0;
 const NUMBER: f32 = 48.0;
 /// And for who gets it.
 const RECEIVER: f32 = 84.0;
@@ -361,7 +362,8 @@ impl Editor {
     /// The grids, and beside them the list to find one's way with.
     pub(super) fn show_universes(&mut self, ui: &mut Ui) {
         Panel::left("universe list")
-            .default_size(320.0)
+            .default_size(330.0)
+            .frame(super::style::panel(ui))
             .show(ui, |ui| {
                 Panel::bottom("not patched")
                     .frame(Frame::NONE.inner_margin(Margin::symmetric(0, 6)))
@@ -376,6 +378,10 @@ impl Editor {
                 ScrollArea::vertical()
                     .id_salt("universes")
                     .auto_shrink(false)
+                    .content_margin(Margin {
+                        top: 8,
+                        ..Margin::ZERO
+                    })
                     .show(ui, |ui| self.grids(ui, &universes, &scene));
                 let opens = std::mem::take(&mut self.universe_view.menu);
                 self.menu_at_pointer(ui, "universes menu", opens);
@@ -388,6 +394,7 @@ impl Editor {
 
     fn list_universes(&mut self, ui: &mut Ui) {
         self.universe_field(ui);
+        ui.spacing_mut().item_spacing.y = 2.0;
         let universes = self.shown_universes(&self.document.project);
         let scene = self.scene();
         ScrollArea::vertical()
@@ -523,7 +530,7 @@ impl Editor {
             .filter(|i| project.fixtures[*i].address.is_none())
             .collect();
         let tray = ui.scope(|ui| {
-            ui.strong("Not patched");
+            ui.label(bold("Not patched"));
             if unpatched.is_empty() {
                 ui.weak("Drop here to unpatch");
                 return;

@@ -1,24 +1,28 @@
 # Craptrix
 
-Craptrix is a pixel mapper written in Rust. It samples live video across a lighting rig and outputs DMX over Art-Net and sACN.
+Craptrix is a pixel mapper. It samples live video across a lighting rig and outputs DMX over Art-Net and sACN.
 
-![A festival rig in Craptrix with a rainbow running across all of its fixtures](docs/screenshots/show.png)
+![Example stage view](docs/screenshots/show.png)
 
 ## Video
 
 - Takes live video from Resolume and other software over Syphon or NDI
 - Maps several sources onto separate zones of the stage
-- Averages the video over the real area of each pixel on the GPU so that thin battens and rotated fixtures don't flicker
 
-## Fixtures
+## Stage
 
 - Positions fixtures in metres on a 2D stage
-- Arranges groups in lines, grids and circles that stay editable
-- Imports GDTF files with their pixel positions and modes
-- Has a profile editor for custom pixel layouts and channel orders
-- Supports 8 and 16 bit colour with white, amber and UV emitters
+- Arranges groups in lines, grids and circles
 
 ![Arranging fixtures in the stage editor](docs/screenshots/stage.png)
+
+## Fixture profiles
+
+- Draws custom pixel layouts to scale
+- Imports GDTF files with their pixel positions and modes
+- Supports 8 and 16 bit colour with white, amber and UV emitters
+
+![The pixels of a wash light in the profile editor](docs/screenshots/profile.png)
 
 ## Patch and output
 

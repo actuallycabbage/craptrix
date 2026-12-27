@@ -24,6 +24,7 @@ mod profile;
 mod recovery;
 mod rig;
 mod sheet;
+mod style;
 #[cfg(test)]
 mod tests;
 mod transform;
@@ -121,7 +122,7 @@ pub fn run(path: &Path, output: bool, quit: Arc<AtomicBool>) -> Result<()> {
         "Craptrix",
         options,
         Box::new(move |cc| {
-            fields::set_colors(&cc.egui_ctx);
+            style::apply(&cc.egui_ctx);
             let mut editor = Editor::new(document, engine, output, quit);
             if let Some(memory) = workspace::memory_file() {
                 if let Some(last) = workspace::recall(&memory, &editor.document.path) {
@@ -885,16 +886,13 @@ impl eframe::App for Editor {
         self.keep_colors();
         self.drag_universes(ui);
 
-        Panel::top("toolbar").show(ui, |ui| {
-            ui.add_space(2.0);
+        let frame = style::strip(ui);
+        Panel::top("toolbar").frame(frame).show(ui, |ui| {
             self.toolbar(ui);
             self.banners(ui);
-            ui.add_space(2.0);
         });
-        Panel::top("tools").show(ui, |ui| {
-            ui.add_space(4.0);
+        Panel::top("tools").frame(frame).show(ui, |ui| {
             ui.horizontal_wrapped(|ui| self.tools(ui));
-            ui.add_space(4.0);
         });
         self.show_workspace(ui);
 

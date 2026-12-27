@@ -15,6 +15,7 @@ use super::{
     fields::{add_labelled, at_right, danger, label, number},
     items::{delete_item, item},
     nodes::{contents, patched, ranges},
+    style::bold,
 };
 
 /// Stops a slip of the mouse from making thousands.
@@ -283,7 +284,7 @@ impl Editor {
         let build = &self.document.build;
         table("every universe").num_columns(3).show(ui, |ui| {
             for heading in ["Universe", node.protocol.name(), "Fixtures"] {
-                ui.strong(heading);
+                ui.label(bold(heading));
             }
             ui.end_row();
             for universe in used {
@@ -353,7 +354,7 @@ impl Editor {
         let sent_as = |port: &Port| port.sent_as.or(node.usual_number(port.universe));
         let grid = table("ports").num_columns(5).show(ui, |ui| {
             for heading in ["Port", "Universe", protocol.name(), "", "Fixtures"] {
-                ui.strong(heading);
+                ui.label(bold(heading));
             }
             ui.end_row();
             for (p, port) in ports.iter().enumerate() {

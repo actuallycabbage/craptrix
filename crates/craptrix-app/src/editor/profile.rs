@@ -24,6 +24,7 @@ use super::{
         number, resized, row, set_label, stack, swatch, text, title,
     },
     items::{Item, delete_item, item},
+    style::{self, bold},
     transform::bounds,
 };
 
@@ -607,16 +608,16 @@ impl Editor {
 
     fn profile_rows(&mut self, ui: &mut Ui, profile: &Profile, m: usize) {
         let mode = &profile.modes[m];
-        ui.separator();
+        style::divide(ui);
         self.mode_rows(ui, profile, m);
         for problem in mode_problems(mode) {
             ui.colored_label(ERROR, problem.message);
         }
-        ui.separator();
+        style::divide(ui);
         self.layout_rows(ui, &mode.layout);
-        ui.separator();
+        style::divide(ui);
         self.output_rows(ui, mode);
-        ui.separator();
+        style::divide(ui);
         self.channel_rows(ui, mode);
     }
 
@@ -722,7 +723,7 @@ impl Editor {
         let width = mode.pixel_channels();
         let first = mode.before.len() + 1;
         let after = first + pixels * width;
-        ui.strong(format!("Channels: {}", after - 1 + mode.after.len()));
+        ui.label(bold(format!("Channels: {}", after - 1 + mode.after.len())));
         ui.add_space(4.0);
         self.fixed_rows(ui, mode, true, 1);
         self.add_menu(ui, "before", "Add channel before");
@@ -748,10 +749,10 @@ impl Editor {
         };
         let width = mode.pixel_channels();
         ui.horizontal(|ui| {
-            ui.strong(match pixels {
+            ui.label(bold(match pixels {
                 1 => "1 pixel".to_owned(),
                 n => format!("{n} pixels × {width}"),
-            });
+            }));
             ui.menu_button("Order", |ui| {
                 for (name, keys) in ORDERS {
                     let named = |key: &&str| COMPONENTS.iter().find(|(_, k, _)| k == key);
@@ -921,7 +922,7 @@ impl Editor {
     }
 
     fn layout_rows(&mut self, ui: &mut Ui, layout: &Layout) {
-        ui.strong("Pixels");
+        ui.label(bold("Pixels"));
         stack(ui, "layout", |ui| {
             title(ui, "Layout");
             let options = ["Line", "Matrix", "Ring", "Points"].map(str::to_owned);

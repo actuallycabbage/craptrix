@@ -2,32 +2,36 @@
 
 use craptrix_core::project::Component;
 use eframe::egui::{
-    Align, Button, Color32, ComboBox, Context, DragValue, Id, Layout, Rect, Response, RichText,
-    Sense, Shape, Stroke, StrokeKind, TextEdit, Ui, UiBuilder, Widget, WidgetInfo, accesskit::Role,
+    Align, Button, Color32, ComboBox, DragValue, Id, Layout, Rect, Response, RichText, Sense,
+    Shape, Stroke, StrokeKind, TextEdit, Ui, UiBuilder, Widget, WidgetInfo, accesskit::Role,
     emath::Numeric, pos2, vec2,
 };
 
-use super::{ERROR, items::item, math::evaluate};
+use super::{
+    ERROR,
+    items::item,
+    math::evaluate,
+    style::{SMALL, bold, divide, medium},
+};
 
 /// How wide fields are where nothing says otherwise.
 const USUAL: f32 = 150.0;
 
 /// What a panel is about.
 pub fn heading(ui: &mut Ui, text: &str) {
-    ui.label(RichText::new(text).size(16.0).strong());
+    ui.label(bold(text).size(16.0));
 }
 
 /// A part of a panel.
 pub fn section(ui: &mut Ui, text: &str) {
-    ui.add_space(6.0);
-    ui.separator();
-    ui.strong(text);
+    divide(ui);
+    ui.label(bold(text));
 }
 
 /// What a dialog is there for, and what Enter does. There is only ever one.
 pub fn primary(ui: &mut Ui, enabled: bool, text: &str) -> Response {
     let fill = ui.visuals().selection.bg_fill;
-    let text = RichText::new(text).color(Color32::WHITE);
+    let text = medium(text).color(Color32::WHITE);
     ui.add_enabled(enabled, Button::new(text).fill(fill))
 }
 
@@ -42,18 +46,6 @@ pub fn at_right<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> R {
         .inner
 }
 
-/// Text that can be read in a dark room and on a bright screen alike. The usual
-/// greys are too close to the background, above all where they are small.
-pub fn set_colors(ctx: &Context) {
-    ctx.all_styles_mut(|style| {
-        let visuals = &mut style.visuals;
-        visuals.weak_text_color = Some(Color32::from_gray(155));
-        let widgets = &mut visuals.widgets;
-        widgets.noninteractive.fg_stroke.color = Color32::from_gray(195);
-        widgets.inactive.fg_stroke.color = Color32::from_gray(225);
-    });
-}
-
 /// What can be done with the whole thing, at the end of its panel. Returns
 /// which one it was. Deleting is far from the others, and may not be possible.
 pub fn footer(
@@ -62,8 +54,7 @@ pub fn footer(
     delete: &[&'static str],
     in_use: Option<&str>,
 ) -> Option<&'static str> {
-    ui.add_space(6.0);
-    ui.separator();
+    divide(ui);
     let mut picked = None;
     ui.horizontal(|ui| {
         for action in actions {
@@ -115,8 +106,8 @@ pub fn label(ui: &mut Ui, text: &str) -> Response {
 
 /// As [`label`], for fields that go below it and not beside it.
 pub fn title(ui: &mut Ui, text: &str) -> Response {
-    ui.add_space(4.0);
-    let label = ui.label(RichText::new(text).size(11.0).weak());
+    ui.add_space(5.0);
+    let label = ui.label(RichText::new(text).size(SMALL).weak());
     set_label(ui, label.id);
     label
 }
@@ -144,7 +135,7 @@ pub fn stack<R>(ui: &mut Ui, salt: &str, add: impl FnOnce(&mut Ui) -> R) -> R {
     let stacked = ui.push_id(salt, |ui| {
         let width = ui.available_width();
         let spacing = ui.spacing_mut();
-        spacing.item_spacing.y = 3.0;
+        spacing.item_spacing.y = 4.0;
         spacing.combo_width = width;
         spacing.interact_size.x = width;
         add(ui)

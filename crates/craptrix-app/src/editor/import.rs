@@ -16,6 +16,7 @@ use super::{
     fields::{add_labelled, at_right, number, primary, stack, swatches, title},
     files::Purpose,
     profile::{corners, draw_flow, pixel_color},
+    style::bold,
 };
 
 const WARNING: Color32 = Color32::from_rgb(230, 180, 80);
@@ -121,47 +122,49 @@ impl Editor {
             return;
         };
         let (mut done, mut cancelled) = (false, false);
-        let modal = Modal::new(Id::unique("import")).show(ctx, |ui| {
-            ui.heading(format!("Import {}", import.fixture.name));
-            ui.add_space(6.0);
-            ui.scope(|ui| {
-                ui.set_max_width(340.0);
-                stack(ui, "import name", |ui| {
-                    title(ui, "Name");
-                    let field = TextEdit::singleline(&mut import.name);
-                    add_labelled(ui, field.desired_width(f32::INFINITY));
+        let modal = Modal::new(Id::unique("import"))
+            .frame(super::style::dialog(ctx))
+            .show(ctx, |ui| {
+                ui.heading(format!("Import {}", import.fixture.name));
+                ui.add_space(6.0);
+                ui.scope(|ui| {
+                    ui.set_max_width(340.0);
+                    stack(ui, "import name", |ui| {
+                        title(ui, "Name");
+                        let field = TextEdit::singleline(&mut import.name);
+                        add_labelled(ui, field.desired_width(f32::INFINITY));
+                    });
                 });
-            });
-            let problem = self.document.profile_name_problem(import.name.trim(), "");
-            if let Some(problem) = &problem {
-                ui.colored_label(ERROR, problem);
-            }
-            ui.separator();
-            ui.horizontal_top(|ui| {
-                ui.vertical(|ui| {
-                    ui.set_width(210.0);
-                    mode_list(ui, &mut import);
-                });
-                ui.add_space(12.0);
-                if let Some(mode) = import.fixture.modes.get_mut(import.shown) {
-                    match &mut mode.pixels {
-                        Ok(pixels) => show_mode(ui, import.shown, pixels),
-                        Err(problem) => {
-                            ui.colored_label(ERROR, format!("Can't be used. {problem}."));
+                let problem = self.document.profile_name_problem(import.name.trim(), "");
+                if let Some(problem) = &problem {
+                    ui.colored_label(ERROR, problem);
+                }
+                ui.separator();
+                ui.horizontal_top(|ui| {
+                    ui.vertical(|ui| {
+                        ui.set_width(210.0);
+                        mode_list(ui, &mut import);
+                    });
+                    ui.add_space(12.0);
+                    if let Some(mode) = import.fixture.modes.get_mut(import.shown) {
+                        match &mut mode.pixels {
+                            Ok(pixels) => show_mode(ui, import.shown, pixels),
+                            Err(problem) => {
+                                ui.colored_label(ERROR, format!("Can't be used. {problem}."));
+                            }
                         }
                     }
-                }
-            });
-            ui.separator();
-            let ok = problem.is_none() && import.wanted.contains(&true);
-            ui.horizontal(|ui| {
-                at_right(ui, |ui| {
-                    done = primary(ui, ok, "Add profile").clicked();
-                    cancelled = ui.button("Cancel").clicked();
                 });
+                ui.separator();
+                let ok = problem.is_none() && import.wanted.contains(&true);
+                ui.horizontal(|ui| {
+                    at_right(ui, |ui| {
+                        done = primary(ui, ok, "Add profile").clicked();
+                        cancelled = ui.button("Cancel").clicked();
+                    });
+                });
+                done |= ok && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
             });
-            done |= ok && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
-        });
         if done {
             let modes: Vec<usize> = (0..import.wanted.len())
                 .filter(|i| import.wanted[*i])
@@ -177,7 +180,7 @@ impl Editor {
 }
 
 fn mode_list(ui: &mut Ui, import: &mut Import) {
-    ui.strong("Modes");
+    ui.label(bold("Modes"));
     let mut picked = None;
     ScrollArea::vertical()
         .id_salt("import modes")
@@ -225,7 +228,7 @@ fn show_mode(ui: &mut Ui, shown: usize, pixels: &mut Pixels) {
     ui.add_space(12.0);
     ui.vertical(|ui| {
         ui.set_width(330.0);
-        ui.strong("Other channels");
+        ui.label(bold("Other channels"));
         ui.weak("Held at these values");
         let lit = pixels.cells.len() * channels_each(pixels);
         let after = pixels.before.len() + lit + 1;
@@ -241,7 +244,7 @@ fn show_mode(ui: &mut Ui, shown: usize, pixels: &mut Pixels) {
                         fixed_rows(ui, 1, &mut pixels.before);
                         ui.monospace(format!("{}-{}", pixels.before.len() + 1, after - 1));
                         swatches(ui, &pixels.components);
-                        ui.strong("Pixels");
+                        ui.label(bold("Pixels"));
                         ui.end_row();
                         fixed_rows(ui, after, &mut pixels.after);
                     });

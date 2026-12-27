@@ -277,32 +277,34 @@ impl Editor {
             false => ("Rename project", "Rename", self.document.file_name()),
         };
         let (mut done, mut cancel) = (false, false);
-        let modal = Modal::new(Id::unique("naming")).show(ctx, |ui| {
-            ui.set_width(340.0);
-            ui.heading(title);
-            stack(ui, "project name", |ui| {
-                fields::title(ui, "Name");
-                let id = Id::unique("name of the project");
-                // There is nothing else in here to type in.
-                if ui.memory(|m| m.focused() != Some(id)) {
-                    ui.memory_mut(|m| m.request_focus(id));
-                }
-                // Before the field sees it, which would let go of the keyboard.
-                done = ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
-                let field = TextEdit::singleline(&mut naming.text)
-                    .id(id)
-                    .hint_text(hint)
-                    .desired_width(f32::INFINITY);
-                add_labelled(ui, field);
-            });
-            ui.add_space(8.0);
-            ui.horizontal(|ui| {
-                at_right(ui, |ui| {
-                    done |= primary(ui, true, action).clicked();
-                    cancel = ui.button("Cancel").clicked();
+        let modal = Modal::new(Id::unique("naming"))
+            .frame(super::style::dialog(ctx))
+            .show(ctx, |ui| {
+                ui.set_width(340.0);
+                ui.heading(title);
+                stack(ui, "project name", |ui| {
+                    fields::title(ui, "Name");
+                    let id = Id::unique("name of the project");
+                    // There is nothing else in here to type in.
+                    if ui.memory(|m| m.focused() != Some(id)) {
+                        ui.memory_mut(|m| m.request_focus(id));
+                    }
+                    // Before the field sees it, which would let go of the keyboard.
+                    done = ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
+                    let field = TextEdit::singleline(&mut naming.text)
+                        .id(id)
+                        .hint_text(hint)
+                        .desired_width(f32::INFINITY);
+                    add_labelled(ui, field);
+                });
+                ui.add_space(8.0);
+                ui.horizontal(|ui| {
+                    at_right(ui, |ui| {
+                        done |= primary(ui, true, action).clicked();
+                        cancel = ui.button("Cancel").clicked();
+                    });
                 });
             });
-        });
         if done {
             let name = naming.text.trim();
             match naming.starts {
@@ -363,20 +365,22 @@ impl Editor {
             return;
         };
         let (mut restore, mut discard) = (false, false);
-        Modal::new(Id::unique("lost")).show(ctx, |ui| {
-            ui.set_width(340.0);
-            ui.heading(format!("Restore unsaved edits to {}?", lost.found.name));
-            ui.weak(format!(
-                "Craptrix closed without saving, {}.",
-                lost.found.age()
-            ));
-            ui.add_space(8.0);
-            ui.horizontal(|ui| {
-                discard = ui.add(danger("Discard")).clicked();
-                at_right(ui, |ui| restore = primary(ui, true, "Restore").clicked());
+        Modal::new(Id::unique("lost"))
+            .frame(super::style::dialog(ctx))
+            .show(ctx, |ui| {
+                ui.set_width(340.0);
+                ui.heading(format!("Restore unsaved edits to {}?", lost.found.name));
+                ui.weak(format!(
+                    "Craptrix closed without saving, {}.",
+                    lost.found.age()
+                ));
+                ui.add_space(8.0);
+                ui.horizontal(|ui| {
+                    discard = ui.add(danger("Discard")).clicked();
+                    at_right(ui, |ui| restore = primary(ui, true, "Restore").clicked());
+                });
+                restore |= ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
             });
-            restore |= ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
-        });
         if discard {
             lost.found.remove();
             // There may be older ones.
@@ -462,7 +466,7 @@ impl Editor {
         let id = Id::unique("opening");
         let is_slow = opening.since.elapsed() > SLOW;
         let modal = match is_slow {
-            true => Modal::new(id),
+            true => Modal::new(id).frame(super::style::dialog(ctx)),
             false => Modal::new(id)
                 .backdrop_color(Color32::TRANSPARENT)
                 .frame(Frame::NONE),
@@ -542,19 +546,21 @@ impl Editor {
             return;
         }
         let (mut save, mut discard, mut cancel) = (false, false, false);
-        let modal = Modal::new(Id::unique("closing")).show(ctx, |ui| {
-            ui.set_width(340.0);
-            ui.heading(format!("Save your changes to {}?", self.document.name()));
-            ui.add_space(8.0);
-            ui.horizontal(|ui| {
-                discard = ui.add(danger("Don't save")).clicked();
-                at_right(ui, |ui| {
-                    save = primary(ui, true, "Save").clicked();
-                    cancel = ui.button("Cancel").clicked();
+        let modal = Modal::new(Id::unique("closing"))
+            .frame(super::style::dialog(ctx))
+            .show(ctx, |ui| {
+                ui.set_width(340.0);
+                ui.heading(format!("Save your changes to {}?", self.document.name()));
+                ui.add_space(8.0);
+                ui.horizontal(|ui| {
+                    discard = ui.add(danger("Don't save")).clicked();
+                    at_right(ui, |ui| {
+                        save = primary(ui, true, "Save").clicked();
+                        cancel = ui.button("Cancel").clicked();
+                    });
                 });
+                save |= ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
             });
-            save |= ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
-        });
         cancel |= modal.should_close();
         if save || discard || cancel {
             let to = self.asking.take();

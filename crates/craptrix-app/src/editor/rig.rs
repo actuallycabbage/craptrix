@@ -25,13 +25,14 @@ use super::{
     items,
     place::{Pose, Target, group_pose, shared_group, unused_name},
     profile::TEMPLATES,
+    style::bold,
 };
 use crate::engine::{CONNECTED, lock};
 
 /// How high a line of a list is.
-const ROW: f32 = 22.0;
+const ROW: f32 = 24.0;
 /// How far lists stay from the edge of the panel. Highlights go all the way.
-const MARGIN: f32 = 10.0;
+const MARGIN: f32 = super::style::EDGE as f32;
 /// How much further in the lines of a group are, and room for its arrow.
 const INDENT: f32 = 14.0;
 /// For sources and nodes that work.
@@ -869,7 +870,7 @@ impl Editor {
 
 /// Above a list, with what it can do or say at the right.
 pub(super) fn heading(ui: &mut Ui, text: &str, add: impl FnOnce(&mut Ui)) {
-    row(ui, RichText::new(text).strong(), add);
+    row(ui, bold(text), add);
 }
 
 pub(super) fn row(ui: &mut Ui, text: RichText, add: impl FnOnce(&mut Ui)) {

@@ -20,19 +20,20 @@ use super::{
     import::picture,
     profile::MAX_DRAWN,
     sheet::natural,
+    style::bold,
     workspace::PatchView,
 };
 
 const MAX: usize = 1000;
 const LOOSE: &str = "Not grouped";
-const HEIGHT: f32 = 530.0;
+const HEIGHT: f32 = 590.0;
 /// What a new profile starts as, and what it is called.
 const STARTER: (&str, &str) = (
     "new-profile",
     r#"components = ["r", "g", "b"]
 layout = { type = "line", count = 6, pitch = 100 }"#,
 );
-const ROW: f32 = 24.0;
+const ROW: f32 = 26.0;
 const SEARCH: &str = "search profiles";
 
 /// What is filled in so far.
@@ -193,59 +194,61 @@ impl Editor {
             return;
         };
         let (mut done, mut closed, mut is_new) = (false, false, false);
-        let modal = Modal::new(Id::unique("add fixtures")).show(ctx, |ui| {
-            ui.set_width(720.0);
-            ui.horizontal(|ui| {
-                ui.heading("Add fixtures");
-                at_right(ui, |ui| is_new = ui.button("New profile").clicked());
-            });
-            closed |= is_new;
-            ui.add_space(6.0);
-            done |= self.search_field(ui, &mut insert);
-            let found = self.find_to_add(&insert.search);
-            let is_there = found.iter().any(|(name, _)| *name == insert.profile);
-            if !is_there {
-                // The best match, so that Enter adds it.
-                insert.profile = found
-                    .first()
-                    .map_or(String::new(), |(name, _)| name.clone());
-                insert.mode = None;
-                insert.scroll = true;
-            }
-            ui.add_space(6.0);
-            // Small windows have less room.
-            let height = (ctx.content_rect().height() - 190.0).clamp(120.0, HEIGHT);
-            ui.horizontal_top(|ui| {
-                ui.vertical(|ui| {
-                    ui.set_width(340.0);
-                    ui.set_height(height);
-                    done |= self.list_to_add(ui, &mut insert, &found);
+        let modal = Modal::new(Id::unique("add fixtures"))
+            .frame(super::style::dialog(ctx))
+            .show(ctx, |ui| {
+                ui.set_width(720.0);
+                ui.horizontal(|ui| {
+                    ui.heading("Add fixtures");
+                    at_right(ui, |ui| is_new = ui.button("New profile").clicked());
                 });
-                ui.add_space(12.0);
-                ui.vertical(|ui| {
-                    ui.set_width(ui.available_width());
-                    ui.set_height(height);
-                    ScrollArea::vertical()
-                        .id_salt("profile to add")
-                        .auto_shrink(false)
-                        .show(ui, |ui| self.describe_new(ui, &mut insert));
+                closed |= is_new;
+                ui.add_space(6.0);
+                done |= self.search_field(ui, &mut insert);
+                let found = self.find_to_add(&insert.search);
+                let is_there = found.iter().any(|(name, _)| *name == insert.profile);
+                if !is_there {
+                    // The best match, so that Enter adds it.
+                    insert.profile = found
+                        .first()
+                        .map_or(String::new(), |(name, _)| name.clone());
+                    insert.mode = None;
+                    insert.scroll = true;
+                }
+                ui.add_space(6.0);
+                // Small windows have less room.
+                let height = (ctx.content_rect().height() - 190.0).clamp(120.0, HEIGHT);
+                ui.horizontal_top(|ui| {
+                    ui.vertical(|ui| {
+                        ui.set_width(340.0);
+                        ui.set_height(height);
+                        done |= self.list_to_add(ui, &mut insert, &found);
+                    });
+                    ui.add_space(12.0);
+                    ui.vertical(|ui| {
+                        ui.set_width(ui.available_width());
+                        ui.set_height(height);
+                        ScrollArea::vertical()
+                            .id_salt("profile to add")
+                            .auto_shrink(false)
+                            .show(ui, |ui| self.describe_new(ui, &mut insert));
+                    });
                 });
+                ui.separator();
+                let is_ready = self.can_add(&insert);
+                ui.horizontal(|ui| {
+                    at_right(ui, |ui| {
+                        let (text, hint) = match self.workspace {
+                            Workspace::Stage => ("Place", "Then click where they go"),
+                            _ => ("Add", "Enter"),
+                        };
+                        let button = primary(ui, is_ready, text);
+                        done |= button.on_hover_text(hint).clicked();
+                        closed |= ui.button("Cancel").clicked();
+                    })
+                });
+                done &= is_ready;
             });
-            ui.separator();
-            let is_ready = self.can_add(&insert);
-            ui.horizontal(|ui| {
-                at_right(ui, |ui| {
-                    let (text, hint) = match self.workspace {
-                        Workspace::Stage => ("Place", "Then click where they go"),
-                        _ => ("Add", "Enter"),
-                    };
-                    let button = primary(ui, is_ready, text);
-                    done |= button.on_hover_text(hint).clicked();
-                    closed |= ui.button("Cancel").clicked();
-                })
-            });
-            done &= is_ready;
-        });
         if is_new {
             let (name, mode) = STARTER;
             self.new_profile(name, mode);
@@ -374,7 +377,7 @@ impl Editor {
             ui.colored_label(ERROR, "No modes");
             return;
         };
-        ui.strong(&insert.profile);
+        ui.label(bold(insert.profile.as_str()));
         let size = vec2(ui.available_width(), 170.0);
         if mode.layout.count() > MAX_DRAWN {
             ui.weak(summary(mode));

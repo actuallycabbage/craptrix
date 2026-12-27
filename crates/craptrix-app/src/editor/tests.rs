@@ -65,7 +65,7 @@ fn start_scaled(dir: PathBuf, path: &Path, scale: f32) -> Setup {
         .with_step_dt(1.0 / 60.0)
         .wgpu_setup(setup)
         .build_eframe(|cc| {
-            fields::set_colors(&cc.egui_ctx);
+            style::apply(&cc.egui_ctx);
             Editor::new(document, engine, false, Arc::default())
         });
     harness.run_steps(3);
@@ -456,6 +456,8 @@ fn makes_a_profile_from_scratch() {
     assert_eq!(s.editor().selection, Selection::Profile("light".into()));
 
     // An RGBWA and UV light with a dimmer first, in 16 bit.
+    s.harness.get_by_label("Order").scroll_to_me();
+    s.harness.run_steps(40);
     s.harness.get_by_label("Order").click();
     s.harness.run_steps(3);
     s.press("RGBWA + UV");
@@ -479,6 +481,8 @@ fn makes_a_profile_from_scratch() {
     s.screenshot("profile-light");
 
     assert!(width >= 840.0, "the inspector was pushed wider");
+    s.harness.get_by_label("Add to rig").scroll_to_me();
+    s.harness.run_steps(40);
     s.press("Add to rig");
     assert_eq!(s.editor().workspace, Workspace::Patch);
     s.press("Add");
@@ -3439,4 +3443,60 @@ fn pictures_for_the_readme() {
     s.press("Profiles");
     s.harness.state_mut().open_profile(&profile, 0);
     picture(&mut s, "profile");
+}
+
+#[test]
+fn panels_keep_their_width() {
+    let mut s = open("steady");
+    let views = [
+        ("Patch", Some("Fixture sheet")),
+        ("Patch", Some("Universes")),
+        ("Patch", Some("Nodes")),
+        ("Stage", None),
+        ("Video", None),
+        ("Show", None),
+        ("Profiles", None),
+    ];
+    for (workspace, view) in views {
+        s.press(workspace);
+        if let Some(view) = view {
+            s.press(view);
+        }
+        let selections = [
+            Selection::None,
+            Selection::fixture(0),
+            Selection::Fixtures([0, 1, PAR].into()),
+            Selection::Group(0),
+            Selection::Zone(0),
+            Selection::Source("main".into()),
+            Selection::Profile("par-rgbw".into()),
+        ];
+        for selection in selections {
+            s.harness.state_mut().selection = selection.clone();
+            s.harness.run_steps(5);
+            let before = s.lefts();
+            s.harness.run_steps(60);
+            for (label, left) in s.lefts() {
+                // The frame rate comes and goes.
+                let was = before.get(&label).unwrap_or(&left);
+                assert_eq!(
+                    left, *was,
+                    "{label:?} in {workspace} {view:?}, {selection:?}"
+                );
+            }
+        }
+    }
+}
+
+impl Setup {
+    /// Where everything that has a label begins.
+    fn lefts(&self) -> std::collections::HashMap<String, Vec<i32>> {
+        let mut lefts = std::collections::HashMap::<_, Vec<_>>::new();
+        for node in self.harness.query_all_by(|n| n.label().is_some()) {
+            let label = egui_kittest::kittest::NodeT::accesskit_node(&node).label();
+            let left = node.rect().left().round() as i32;
+            lefts.entry(label.unwrap()).or_default().push(left);
+        }
+        lefts
+    }
 }

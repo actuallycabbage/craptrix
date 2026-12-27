@@ -82,6 +82,7 @@ impl<'a> Item<'a> {
 
     /// Whether it was picked, which also closes the menu.
     pub fn show(self, ui: &mut Ui) -> bool {
+        ui.spacing_mut().item_spacing.y = 1.0;
         let mark = claim(ui, self.text, self.letter);
         let color = self.color.unwrap_or(Color32::PLACEHOLDER);
         let font = FontSelection::from(TextStyle::Button).resolve(ui.style());
