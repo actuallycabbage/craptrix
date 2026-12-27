@@ -1,0 +1,4 @@
+# A 600 mm tile of 8 x 8 pixels. Sizes are in millimetres.
+[[modes]]
+components = ["r", "g", "b"]
+layout = { type = "matrix", columns = 8, rows = 8, pitch = [75, 75] }

@@ -1,0 +1,1147 @@
+# A festival stage to test with, laid out like the live view in Martin's pictures
+# of P3: a stepped LED wall with a small wash light on every column, six diamonds
+# of battens with two strobes in each, and a row of washes on top. 132 fixtures.
+#
+# Positions are metres, [right, up], with [0, 0] in the middle of the picture.
+
+fps = 40
+
+# Orange and yellow discs, without needing any video software. To use your own:
+# type = "syphon"
+[sources.main]
+type = "pattern"
+look = "rainbow"
+
+[[zones]]
+source = "main"
+size = [16, 9]
+
+# --- Washes, universes 1 to 4 --------------------------------------------------
+
+[[groups]]
+name = "washes"
+position = [0, 3.45]
+arrangement = { type = "line", step = [1.25, 0] }
+
+[[fixtures]]
+id = 101
+name = "wash 1"
+address = "1.1"
+profile = "wash-19"
+group = "washes"
+
+[[fixtures]]
+id = 102
+name = "wash 2"
+address = "1.130"
+profile = "wash-19"
+group = "washes"
+
+[[fixtures]]
+id = 103
+name = "wash 3"
+address = "1.259"
+profile = "wash-19"
+group = "washes"
+
+[[fixtures]]
+id = 104
+name = "wash 4"
+address = "2.1"
+profile = "wash-19"
+group = "washes"
+
+[[fixtures]]
+id = 105
+name = "wash 5"
+address = "2.130"
+profile = "wash-19"
+group = "washes"
+
+[[fixtures]]
+id = 106
+name = "wash 6"
+address = "2.259"
+profile = "wash-19"
+group = "washes"
+
+[[fixtures]]
+id = 107
+name = "wash 7"
+address = "3.1"
+profile = "wash-19"
+group = "washes"
+
+[[fixtures]]
+id = 108
+name = "wash 8"
+address = "3.130"
+profile = "wash-19"
+group = "washes"
+
+[[fixtures]]
+id = 109
+name = "wash 9"
+address = "3.259"
+profile = "wash-19"
+group = "washes"
+
+[[fixtures]]
+id = 110
+name = "wash 10"
+address = "4.1"
+profile = "wash-19"
+group = "washes"
+
+[[fixtures]]
+id = 111
+name = "wash 11"
+address = "4.130"
+profile = "wash-19"
+group = "washes"
+
+[[fixtures]]
+id = 112
+name = "wash 12"
+address = "4.259"
+profile = "wash-19"
+group = "washes"
+
+# --- Diamonds, universes 11 to 40 ----------------------------------------------
+
+[[groups]]
+name = "diamonds"
+position = [0, 1.24]
+
+[[groups]]
+name = "diamond 1"
+group = "diamonds"
+position = [-6.25, 0]
+
+[[fixtures]]
+id = 201
+name = "batten 1"
+address = "11.1"
+profile = "batten-40x4"
+group = "diamond 1"
+position = [-0.356, 0.571]
+rotation = 60
+
+[[fixtures]]
+id = 202
+name = "batten 2"
+address = "12.1"
+profile = "batten-40x4"
+group = "diamond 1"
+position = [0.356, 0.571]
+rotation = -60
+
+[[fixtures]]
+id = 203
+name = "batten 3"
+address = "13.1"
+profile = "batten-40x4"
+group = "diamond 1"
+position = [0.356, -0.571]
+rotation = 60
+
+[[fixtures]]
+id = 204
+name = "batten 4"
+address = "14.1"
+profile = "batten-40x4"
+group = "diamond 1"
+position = [-0.356, -0.571]
+rotation = -60
+
+[[fixtures]]
+id = 301
+name = "strobe 1"
+address = "35.1"
+profile = "strobe-dot"
+group = "diamond 1"
+position = [0, 0.376]
+
+[[fixtures]]
+id = 302
+name = "strobe 2"
+address = "35.220"
+profile = "strobe-dot"
+group = "diamond 1"
+position = [0, -0.376]
+
+[[groups]]
+name = "diamond 2"
+group = "diamonds"
+position = [-3.75, 0]
+
+[[fixtures]]
+id = 205
+name = "batten 5"
+address = "15.1"
+profile = "batten-40x4"
+group = "diamond 2"
+position = [-0.356, 0.571]
+rotation = 60
+
+[[fixtures]]
+id = 206
+name = "batten 6"
+address = "16.1"
+profile = "batten-40x4"
+group = "diamond 2"
+position = [0.356, 0.571]
+rotation = -60
+
+[[fixtures]]
+id = 207
+name = "batten 7"
+address = "17.1"
+profile = "batten-40x4"
+group = "diamond 2"
+position = [0.356, -0.571]
+rotation = 60
+
+[[fixtures]]
+id = 208
+name = "batten 8"
+address = "18.1"
+profile = "batten-40x4"
+group = "diamond 2"
+position = [-0.356, -0.571]
+rotation = -60
+
+[[fixtures]]
+id = 303
+name = "strobe 3"
+address = "36.1"
+profile = "strobe-dot"
+group = "diamond 2"
+position = [0, 0.376]
+
+[[fixtures]]
+id = 304
+name = "strobe 4"
+address = "36.220"
+profile = "strobe-dot"
+group = "diamond 2"
+position = [0, -0.376]
+
+[[groups]]
+name = "diamond 3"
+group = "diamonds"
+position = [-1.25, 0]
+
+[[fixtures]]
+id = 209
+name = "batten 9"
+address = "19.1"
+profile = "batten-40x4"
+group = "diamond 3"
+position = [-0.356, 0.571]
+rotation = 60
+
+[[fixtures]]
+id = 210
+name = "batten 10"
+address = "20.1"
+profile = "batten-40x4"
+group = "diamond 3"
+position = [0.356, 0.571]
+rotation = -60
+
+[[fixtures]]
+id = 211
+name = "batten 11"
+address = "21.1"
+profile = "batten-40x4"
+group = "diamond 3"
+position = [0.356, -0.571]
+rotation = 60
+
+[[fixtures]]
+id = 212
+name = "batten 12"
+address = "22.1"
+profile = "batten-40x4"
+group = "diamond 3"
+position = [-0.356, -0.571]
+rotation = -60
+
+[[fixtures]]
+id = 305
+name = "strobe 5"
+address = "37.1"
+profile = "strobe-dot"
+group = "diamond 3"
+position = [0, 0.376]
+
+[[fixtures]]
+id = 306
+name = "strobe 6"
+address = "37.220"
+profile = "strobe-dot"
+group = "diamond 3"
+position = [0, -0.376]
+
+[[groups]]
+name = "diamond 4"
+group = "diamonds"
+position = [1.25, 0]
+
+[[fixtures]]
+id = 213
+name = "batten 13"
+address = "23.1"
+profile = "batten-40x4"
+group = "diamond 4"
+position = [-0.356, 0.571]
+rotation = 60
+
+[[fixtures]]
+id = 214
+name = "batten 14"
+address = "24.1"
+profile = "batten-40x4"
+group = "diamond 4"
+position = [0.356, 0.571]
+rotation = -60
+
+[[fixtures]]
+id = 215
+name = "batten 15"
+address = "25.1"
+profile = "batten-40x4"
+group = "diamond 4"
+position = [0.356, -0.571]
+rotation = 60
+
+[[fixtures]]
+id = 216
+name = "batten 16"
+address = "26.1"
+profile = "batten-40x4"
+group = "diamond 4"
+position = [-0.356, -0.571]
+rotation = -60
+
+[[fixtures]]
+id = 307
+name = "strobe 7"
+address = "38.1"
+profile = "strobe-dot"
+group = "diamond 4"
+position = [0, 0.376]
+
+[[fixtures]]
+id = 308
+name = "strobe 8"
+address = "38.220"
+profile = "strobe-dot"
+group = "diamond 4"
+position = [0, -0.376]
+
+[[groups]]
+name = "diamond 5"
+group = "diamonds"
+position = [3.75, 0]
+
+[[fixtures]]
+id = 217
+name = "batten 17"
+address = "27.1"
+profile = "batten-40x4"
+group = "diamond 5"
+position = [-0.356, 0.571]
+rotation = 60
+
+[[fixtures]]
+id = 218
+name = "batten 18"
+address = "28.1"
+profile = "batten-40x4"
+group = "diamond 5"
+position = [0.356, 0.571]
+rotation = -60
+
+[[fixtures]]
+id = 219
+name = "batten 19"
+address = "29.1"
+profile = "batten-40x4"
+group = "diamond 5"
+position = [0.356, -0.571]
+rotation = 60
+
+[[fixtures]]
+id = 220
+name = "batten 20"
+address = "30.1"
+profile = "batten-40x4"
+group = "diamond 5"
+position = [-0.356, -0.571]
+rotation = -60
+
+[[fixtures]]
+id = 309
+name = "strobe 9"
+address = "39.1"
+profile = "strobe-dot"
+group = "diamond 5"
+position = [0, 0.376]
+
+[[fixtures]]
+id = 310
+name = "strobe 10"
+address = "39.220"
+profile = "strobe-dot"
+group = "diamond 5"
+position = [0, -0.376]
+
+[[groups]]
+name = "diamond 6"
+group = "diamonds"
+position = [6.25, 0]
+
+[[fixtures]]
+id = 221
+name = "batten 21"
+address = "31.1"
+profile = "batten-40x4"
+group = "diamond 6"
+position = [-0.356, 0.571]
+rotation = 60
+
+[[fixtures]]
+id = 222
+name = "batten 22"
+address = "32.1"
+profile = "batten-40x4"
+group = "diamond 6"
+position = [0.356, 0.571]
+rotation = -60
+
+[[fixtures]]
+id = 223
+name = "batten 23"
+address = "33.1"
+profile = "batten-40x4"
+group = "diamond 6"
+position = [0.356, -0.571]
+rotation = 60
+
+[[fixtures]]
+id = 224
+name = "batten 24"
+address = "34.1"
+profile = "batten-40x4"
+group = "diamond 6"
+position = [-0.356, -0.571]
+rotation = -60
+
+[[fixtures]]
+id = 311
+name = "strobe 11"
+address = "40.1"
+profile = "strobe-dot"
+group = "diamond 6"
+position = [0, 0.376]
+
+[[fixtures]]
+id = 312
+name = "strobe 12"
+address = "40.220"
+profile = "strobe-dot"
+group = "diamond 6"
+position = [0, -0.376]
+
+# --- Small washes, universe 41 -------------------------------------------------
+
+[[groups]]
+name = "steps"
+position = [0, -3.78]
+
+[[fixtures]]
+id = 401
+name = "step 1"
+address = "41.1"
+profile = "wash-7"
+group = "steps"
+position = [-6.9, 2.825]
+
+[[fixtures]]
+id = 402
+name = "step 2"
+address = "41.22"
+profile = "wash-7"
+group = "steps"
+position = [-6.3, 2.825]
+
+[[fixtures]]
+id = 403
+name = "step 3"
+address = "41.43"
+profile = "wash-7"
+group = "steps"
+position = [-5.7, 2.825]
+
+[[fixtures]]
+id = 404
+name = "step 4"
+address = "41.64"
+profile = "wash-7"
+group = "steps"
+position = [-5.1, 2.225]
+
+[[fixtures]]
+id = 405
+name = "step 5"
+address = "41.85"
+profile = "wash-7"
+group = "steps"
+position = [-4.5, 2.225]
+
+[[fixtures]]
+id = 406
+name = "step 6"
+address = "41.106"
+profile = "wash-7"
+group = "steps"
+position = [-3.9, 2.225]
+
+[[fixtures]]
+id = 407
+name = "step 7"
+address = "41.127"
+profile = "wash-7"
+group = "steps"
+position = [-3.3, 1.625]
+
+[[fixtures]]
+id = 408
+name = "step 8"
+address = "41.148"
+profile = "wash-7"
+group = "steps"
+position = [-2.7, 1.625]
+
+[[fixtures]]
+id = 409
+name = "step 9"
+address = "41.169"
+profile = "wash-7"
+group = "steps"
+position = [-2.1, 1.625]
+
+[[fixtures]]
+id = 410
+name = "step 10"
+address = "41.190"
+profile = "wash-7"
+group = "steps"
+position = [-1.5, 1.025]
+
+[[fixtures]]
+id = 411
+name = "step 11"
+address = "41.211"
+profile = "wash-7"
+group = "steps"
+position = [-0.9, 1.025]
+
+[[fixtures]]
+id = 412
+name = "step 12"
+address = "41.232"
+profile = "wash-7"
+group = "steps"
+position = [-0.3, 1.025]
+
+[[fixtures]]
+id = 413
+name = "step 13"
+address = "41.253"
+profile = "wash-7"
+group = "steps"
+position = [0.3, 1.025]
+
+[[fixtures]]
+id = 414
+name = "step 14"
+address = "41.274"
+profile = "wash-7"
+group = "steps"
+position = [0.9, 1.025]
+
+[[fixtures]]
+id = 415
+name = "step 15"
+address = "41.295"
+profile = "wash-7"
+group = "steps"
+position = [1.5, 1.025]
+
+[[fixtures]]
+id = 416
+name = "step 16"
+address = "41.316"
+profile = "wash-7"
+group = "steps"
+position = [2.1, 1.625]
+
+[[fixtures]]
+id = 417
+name = "step 17"
+address = "41.337"
+profile = "wash-7"
+group = "steps"
+position = [2.7, 1.625]
+
+[[fixtures]]
+id = 418
+name = "step 18"
+address = "41.358"
+profile = "wash-7"
+group = "steps"
+position = [3.3, 1.625]
+
+[[fixtures]]
+id = 419
+name = "step 19"
+address = "41.379"
+profile = "wash-7"
+group = "steps"
+position = [3.9, 2.225]
+
+[[fixtures]]
+id = 420
+name = "step 20"
+address = "41.400"
+profile = "wash-7"
+group = "steps"
+position = [4.5, 2.225]
+
+[[fixtures]]
+id = 421
+name = "step 21"
+address = "41.421"
+profile = "wash-7"
+group = "steps"
+position = [5.1, 2.225]
+
+[[fixtures]]
+id = 422
+name = "step 22"
+address = "41.442"
+profile = "wash-7"
+group = "steps"
+position = [5.7, 2.825]
+
+[[fixtures]]
+id = 423
+name = "step 23"
+address = "41.463"
+profile = "wash-7"
+group = "steps"
+position = [6.3, 2.825]
+
+[[fixtures]]
+id = 424
+name = "step 24"
+address = "41.484"
+profile = "wash-7"
+group = "steps"
+position = [6.9, 2.825]
+
+# --- LED wall, universes 51 to 80 ----------------------------------------------
+
+[[groups]]
+name = "wall"
+position = [0, -3.78]
+
+[[fixtures]]
+id = 501
+name = "tile 1"
+address = "51.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-6.9, 0.3]
+
+[[fixtures]]
+id = 502
+name = "tile 2"
+address = "51.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-6.9, 0.9]
+
+[[fixtures]]
+id = 503
+name = "tile 3"
+address = "52.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-6.9, 1.5]
+
+[[fixtures]]
+id = 504
+name = "tile 4"
+address = "52.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-6.9, 2.1]
+
+[[fixtures]]
+id = 505
+name = "tile 5"
+address = "53.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-6.3, 0.3]
+
+[[fixtures]]
+id = 506
+name = "tile 6"
+address = "53.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-6.3, 0.9]
+
+[[fixtures]]
+id = 507
+name = "tile 7"
+address = "54.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-6.3, 1.5]
+
+[[fixtures]]
+id = 508
+name = "tile 8"
+address = "54.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-6.3, 2.1]
+
+[[fixtures]]
+id = 509
+name = "tile 9"
+address = "55.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-5.7, 0.3]
+
+[[fixtures]]
+id = 510
+name = "tile 10"
+address = "55.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-5.7, 0.9]
+
+[[fixtures]]
+id = 511
+name = "tile 11"
+address = "56.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-5.7, 1.5]
+
+[[fixtures]]
+id = 512
+name = "tile 12"
+address = "56.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-5.7, 2.1]
+
+[[fixtures]]
+id = 513
+name = "tile 13"
+address = "57.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-5.1, 0.3]
+
+[[fixtures]]
+id = 514
+name = "tile 14"
+address = "57.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-5.1, 0.9]
+
+[[fixtures]]
+id = 515
+name = "tile 15"
+address = "58.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-5.1, 1.5]
+
+[[fixtures]]
+id = 516
+name = "tile 16"
+address = "58.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-4.5, 0.3]
+
+[[fixtures]]
+id = 517
+name = "tile 17"
+address = "59.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-4.5, 0.9]
+
+[[fixtures]]
+id = 518
+name = "tile 18"
+address = "59.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-4.5, 1.5]
+
+[[fixtures]]
+id = 519
+name = "tile 19"
+address = "60.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-3.9, 0.3]
+
+[[fixtures]]
+id = 520
+name = "tile 20"
+address = "60.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-3.9, 0.9]
+
+[[fixtures]]
+id = 521
+name = "tile 21"
+address = "61.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-3.9, 1.5]
+
+[[fixtures]]
+id = 522
+name = "tile 22"
+address = "61.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-3.3, 0.3]
+
+[[fixtures]]
+id = 523
+name = "tile 23"
+address = "62.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-3.3, 0.9]
+
+[[fixtures]]
+id = 524
+name = "tile 24"
+address = "62.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-2.7, 0.3]
+
+[[fixtures]]
+id = 525
+name = "tile 25"
+address = "63.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-2.7, 0.9]
+
+[[fixtures]]
+id = 526
+name = "tile 26"
+address = "63.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-2.1, 0.3]
+
+[[fixtures]]
+id = 527
+name = "tile 27"
+address = "64.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-2.1, 0.9]
+
+[[fixtures]]
+id = 528
+name = "tile 28"
+address = "64.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-1.5, 0.3]
+
+[[fixtures]]
+id = 529
+name = "tile 29"
+address = "65.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-0.9, 0.3]
+
+[[fixtures]]
+id = 530
+name = "tile 30"
+address = "65.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [-0.3, 0.3]
+
+[[fixtures]]
+id = 531
+name = "tile 31"
+address = "66.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [0.3, 0.3]
+
+[[fixtures]]
+id = 532
+name = "tile 32"
+address = "66.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [0.9, 0.3]
+
+[[fixtures]]
+id = 533
+name = "tile 33"
+address = "67.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [1.5, 0.3]
+
+[[fixtures]]
+id = 534
+name = "tile 34"
+address = "67.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [2.1, 0.3]
+
+[[fixtures]]
+id = 535
+name = "tile 35"
+address = "68.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [2.1, 0.9]
+
+[[fixtures]]
+id = 536
+name = "tile 36"
+address = "68.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [2.7, 0.3]
+
+[[fixtures]]
+id = 537
+name = "tile 37"
+address = "69.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [2.7, 0.9]
+
+[[fixtures]]
+id = 538
+name = "tile 38"
+address = "69.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [3.3, 0.3]
+
+[[fixtures]]
+id = 539
+name = "tile 39"
+address = "70.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [3.3, 0.9]
+
+[[fixtures]]
+id = 540
+name = "tile 40"
+address = "70.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [3.9, 0.3]
+
+[[fixtures]]
+id = 541
+name = "tile 41"
+address = "71.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [3.9, 0.9]
+
+[[fixtures]]
+id = 542
+name = "tile 42"
+address = "71.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [3.9, 1.5]
+
+[[fixtures]]
+id = 543
+name = "tile 43"
+address = "72.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [4.5, 0.3]
+
+[[fixtures]]
+id = 544
+name = "tile 44"
+address = "72.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [4.5, 0.9]
+
+[[fixtures]]
+id = 545
+name = "tile 45"
+address = "73.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [4.5, 1.5]
+
+[[fixtures]]
+id = 546
+name = "tile 46"
+address = "73.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [5.1, 0.3]
+
+[[fixtures]]
+id = 547
+name = "tile 47"
+address = "74.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [5.1, 0.9]
+
+[[fixtures]]
+id = 548
+name = "tile 48"
+address = "74.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [5.1, 1.5]
+
+[[fixtures]]
+id = 549
+name = "tile 49"
+address = "75.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [5.7, 0.3]
+
+[[fixtures]]
+id = 550
+name = "tile 50"
+address = "75.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [5.7, 0.9]
+
+[[fixtures]]
+id = 551
+name = "tile 51"
+address = "76.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [5.7, 1.5]
+
+[[fixtures]]
+id = 552
+name = "tile 52"
+address = "76.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [5.7, 2.1]
+
+[[fixtures]]
+id = 553
+name = "tile 53"
+address = "77.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [6.3, 0.3]
+
+[[fixtures]]
+id = 554
+name = "tile 54"
+address = "77.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [6.3, 0.9]
+
+[[fixtures]]
+id = 555
+name = "tile 55"
+address = "78.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [6.3, 1.5]
+
+[[fixtures]]
+id = 556
+name = "tile 56"
+address = "78.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [6.3, 2.1]
+
+[[fixtures]]
+id = 557
+name = "tile 57"
+address = "79.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [6.9, 0.3]
+
+[[fixtures]]
+id = 558
+name = "tile 58"
+address = "79.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [6.9, 0.9]
+
+[[fixtures]]
+id = 559
+name = "tile 59"
+address = "80.1"
+profile = "led-tile-8x8"
+group = "wall"
+position = [6.9, 1.5]
+
+[[fixtures]]
+id = 560
+name = "tile 60"
+address = "80.193"
+profile = "led-tile-8x8"
+group = "wall"
+position = [6.9, 2.1]
+
+# --- Nodes ---------------------------------------------------------------------
+
+# Only to this computer, for `monitor` to hear. Put your node's address here.
+[[nodes]]
+name = "everything"
+address = "127.0.0.1"

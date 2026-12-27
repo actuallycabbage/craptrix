@@ -1,0 +1,16 @@
+# A small wash light: one cell in the middle and six around it. Sizes are in
+# millimetres.
+[[modes]]
+components = ["r", "g", "b"]
+[modes.layout]
+type = "points"
+pixel_size = [76, 104]
+points = [
+    { at = [0, 0], size = [80, 80] },
+    { at = [140, 0], rotation = 0 },
+    { at = [70, 121.244], rotation = 60 },
+    { at = [-70, 121.244], rotation = 120 },
+    { at = [-140, 0], rotation = 180 },
+    { at = [-70, -121.244], rotation = 240 },
+    { at = [70, -121.244], rotation = 300 },
+]

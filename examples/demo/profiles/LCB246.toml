@@ -1,0 +1,13 @@
+# Sizes are in millimetres.
+
+[[modes]]
+components = ["g", "r", "b", "w", "a", "uv"]
+layout = { type = "line", count = 8, pitch = 16.67 }
+after = [0, 0, 0, 0]
+name = "52ch"
+bit_depth = 8
+
+[[modes]]
+components = ["g", "r", "b", "w", "a", "uv"]
+layout = { type = "line", count = 8, pitch = 16.67 }
+name = "48ch"

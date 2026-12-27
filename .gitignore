@@ -1,0 +1,6 @@
+/target
+.DS_Store
+# Kept by the editor
+*.unsaved
+*.unsaved-*
+*.toml.removed

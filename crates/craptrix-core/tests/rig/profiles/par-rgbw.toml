@@ -1,0 +1,11 @@
+[[modes]]
+name = "8 channel"
+components = ["r", "g", "b", "w"]
+before = [255]           # Master dimmer, full
+after = [0, 0, 0]        # Strobe, macro and speed, all off
+layout = { type = "line", count = 1, pitch = 200 }
+
+[[modes]]
+name = "4 channel"
+components = ["r", "g", "b", "w"]
+layout = { type = "line", count = 1, pitch = 200 }

@@ -1,0 +1,4 @@
+# egui 0.38 needs at least 1.95.
+[toolchain]
+channel = "1.100.0"
+components = ["clippy", "rustfmt"]

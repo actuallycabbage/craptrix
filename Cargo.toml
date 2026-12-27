@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+default-members = ["crates/craptrix-app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[workspace.dependencies]
+craptrix-core = { path = "crates/craptrix-core" }
+craptrix-gdtf = { path = "crates/craptrix-gdtf" }
+craptrix-gpu = { path = "crates/craptrix-gpu" }
+craptrix-output = { path = "crates/craptrix-output" }
+craptrix-source = { path = "crates/craptrix-source" }
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "links", "wgpu"] }
+egui_extras = { version = "0.38", default-features = false }
+egui_kittest = { version = "0.38", features = ["eframe", "wgpu"] }
+bytemuck = { version = "1.25", features = ["derive"] }
+glam = "0.30"
+libloading = "0.8"
+objc2 = "0.6"
+objc2-core-foundation = "0.3"
+objc2-metal = "0.3"
+pollster = "0.4"
+rfd = "0.18"
+roxmltree = "0.21"
+serde = { version = "1", features = ["derive"] }
+syphon-core = "0.4.1"
+thiserror = "2"
+toml = "0.9"
+toml_edit = "0.25"
+# Held at 30 on purpose: egui-wgpu 0.38 and syphon-wgpu 0.4 both target it.
+wgpu = "30"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+# The CPU reference sampler is brute force, so unoptimised test runs crawl.
+[profile.dev]
+opt-level = 1

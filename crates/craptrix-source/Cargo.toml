@@ -1,0 +1,29 @@
+[package]
+name = "craptrix-source"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+# Lets build scripts of binaries that use this crate find Syphon.framework.
+links = "craptrix-source"
+
+[dependencies]
+craptrix-core.workspace = true
+craptrix-gpu.workspace = true
+libloading.workspace = true
+thiserror.workspace = true
+wgpu.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2.workspace = true
+objc2-core-foundation.workspace = true
+objc2-metal.workspace = true
+syphon-core.workspace = true
+
+[dev-dependencies]
+glam.workspace = true
+
+# Needs the main thread's event loop, which the standard harness doesn't give us.
+[[test]]
+name = "syphon"
+harness = false

@@ -1,0 +1,491 @@
+# A small rig to try out: `cargo run --release -- run examples/demo/project.toml`
+#
+# Positions are metres, [right, up], with [0, 0] in the middle of the picture.
+# Rotations are degrees anticlockwise. Save while it runs to see changes live.
+
+fps = 40
+brightness = 1
+
+[sources.main]
+type = "syphon"          # Add name = "Arena" to pick one sender.
+
+[[zones]]
+source = "main"
+size = [9.6, 11.2836]
+position = [-0.05, 0]
+rotation = -50
+
+# --- Fixtures ----------------------------------------------------------------
+
+# Eight pixel bars in a sunburst. Change the radius and they all follow.
+[[groups]]
+name = "radial array"
+member_rotation = 90     # Bars point outwards instead of along the circle.
+arrangement = { type = "circle", radius = 2.2 }
+position = [-4, 0.1]
+
+[[fixtures]]
+name = "radial array 1"
+address = "1.1"
+profile = "bar-60-rgbw"
+group = "radial array"
+id = 101
+
+[[fixtures]]
+name = "radial array 2"
+address = "1.241"
+flip_horizontal = true
+profile = "bar-60-rgbw"
+group = "radial array"
+id = 102
+
+[[fixtures]]
+name = "radial array 3"
+address = "2.1"
+profile = "bar-60-rgbw"
+group = "radial array"
+id = 103
+
+[[fixtures]]
+name = "radial array 4"
+address = "2.241"
+flip_horizontal = true
+profile = "bar-60-rgbw"
+group = "radial array"
+id = 104
+
+[[fixtures]]
+name = "radial array 5"
+address = "3.1"
+profile = "bar-60-rgbw"
+group = "radial array"
+id = 105
+
+[[fixtures]]
+name = "radial array 6"
+address = "3.241"
+flip_horizontal = true
+profile = "bar-60-rgbw"
+group = "radial array"
+id = 106
+
+[[fixtures]]
+name = "radial array 7"
+address = "4.1"
+profile = "bar-60-rgbw"
+group = "radial array"
+id = 107
+
+[[fixtures]]
+name = "radial array 8"
+address = "4.241"
+flip_horizontal = true
+profile = "bar-60-rgbw"
+group = "radial array"
+id = 108
+
+# LED panels on either side, hung from a group so they move together.
+[[groups]]
+name = "sides"
+position = [0, 1.1]
+
+[[groups]]
+name = "group"
+position = [0, 0]
+
+[[groups]]
+name = "top array"
+position = [0.2, 3.6]
+arrangement = { type = "line", step = [2.4, 0] }
+
+[[fixtures]]
+name = "top array 1"
+address = "12.1"
+profile = "panel-16x16"
+group = "top array"
+id = 1
+
+[[fixtures]]
+name = "top array 2"
+address = "21.1"
+profile = "panel-16x16"
+group = "top array"
+id = 2
+
+# Plain DMX pars along the floor, the outer two tilted in.
+[[groups]]
+name = "bottom pars"
+position = [0, -4]
+arrangement = { type = "line", step = [2.4, 0] }
+
+[[fixtures]]
+name = "bottom pars 1"
+address = "31.1"
+profile = "par-rgbw"
+group = "bottom pars"
+rotation = -20
+id = 3
+
+[[fixtures]]
+name = "bottom pars 2"
+address = "31.9"
+profile = "par-rgbw"
+group = "bottom pars"
+id = 4
+
+[[fixtures]]
+name = "bottom pars 3"
+address = "31.17"
+profile = "par-rgbw"
+group = "bottom pars"
+id = 5
+
+[[fixtures]]
+name = "bottom pars 4"
+address = "31.25"
+profile = "par-rgbw"
+group = "bottom pars"
+id = 6
+
+[[fixtures]]
+name = "bottom pars 5"
+address = "31.33"
+profile = "par-rgbw"
+group = "bottom pars"
+id = 7
+
+[[fixtures]]
+name = "bottom pars 6"
+address = "31.41"
+profile = "par-rgbw"
+group = "bottom pars"
+rotation = 20
+id = 8
+
+[[groups]]
+name = "radial pars"
+position = [4.9, -0.1]
+rotation = 0
+arrangement = { type = "circle", radius = 1.5 }
+
+[[fixtures]]
+name = "radial pars 1"
+address = "5.1"
+profile = "par-rgbw"
+group = "radial pars"
+id = 301
+
+[[fixtures]]
+name = "radial pars 2"
+address = "5.9"
+profile = "par-rgbw"
+group = "radial pars"
+id = 302
+
+[[fixtures]]
+name = "radial pars 3"
+address = "5.17"
+profile = "par-rgbw"
+group = "radial pars"
+id = 303
+
+[[fixtures]]
+name = "radial pars 4"
+address = "5.25"
+profile = "par-rgbw"
+group = "radial pars"
+id = 304
+
+[[fixtures]]
+name = "radial pars 5"
+address = "5.33"
+profile = "par-rgbw"
+group = "radial pars"
+id = 305
+
+[[fixtures]]
+name = "radial pars 6"
+address = "5.41"
+profile = "par-rgbw"
+group = "radial pars"
+id = 306
+
+[[fixtures]]
+name = "radial pars 7"
+address = "5.49"
+profile = "par-rgbw"
+group = "radial pars"
+id = 307
+
+[[fixtures]]
+name = "radial pars 8"
+address = "5.57"
+profile = "par-rgbw"
+group = "radial pars"
+id = 308
+
+[[fixtures]]
+name = "radial pars 9"
+address = "5.65"
+profile = "par-rgbw"
+group = "radial pars"
+id = 309
+
+[[fixtures]]
+name = "radial pars 10"
+address = "5.73"
+profile = "par-rgbw"
+group = "radial pars"
+id = 310
+
+[[fixtures]]
+name = "radial pars 11"
+address = "5.81"
+profile = "par-rgbw"
+group = "radial pars"
+id = 311
+
+[[fixtures]]
+name = "radial pars 12"
+address = "5.89"
+profile = "par-rgbw"
+group = "radial pars"
+id = 312
+
+[[fixtures]]
+name = "radial pars 13"
+address = "5.97"
+profile = "par-rgbw"
+group = "radial pars"
+id = 313
+
+[[fixtures]]
+name = "radial pars 14"
+address = "5.105"
+profile = "par-rgbw"
+group = "radial pars"
+id = 314
+
+[[fixtures]]
+name = "radial pars 15"
+address = "5.113"
+profile = "par-rgbw"
+group = "radial pars"
+id = 315
+
+[[fixtures]]
+name = "radial pars 16"
+address = "5.121"
+profile = "par-rgbw"
+group = "radial pars"
+id = 316
+
+[[fixtures]]
+name = "radial pars 17"
+address = "5.129"
+profile = "par-rgbw"
+group = "radial pars"
+id = 317
+
+[[fixtures]]
+name = "radial pars 18"
+address = "5.137"
+profile = "par-rgbw"
+group = "radial pars"
+id = 318
+
+[[fixtures]]
+name = "radial pars 19"
+address = "5.145"
+profile = "par-rgbw"
+group = "radial pars"
+id = 319
+
+[[fixtures]]
+name = "radial pars 20"
+address = "5.153"
+profile = "par-rgbw"
+group = "radial pars"
+id = 320
+
+[[fixtures]]
+name = "radial pars 21"
+address = "5.161"
+profile = "par-rgbw"
+group = "radial pars"
+id = 321
+
+[[fixtures]]
+name = "radial pars 22"
+address = "5.169"
+profile = "par-rgbw"
+group = "radial pars"
+id = 322
+
+[[fixtures]]
+name = "radial pars 23"
+address = "5.177"
+profile = "par-rgbw"
+group = "radial pars"
+id = 323
+
+[[fixtures]]
+name = "radial pars 24"
+address = "5.185"
+profile = "par-rgbw"
+group = "radial pars"
+id = 324
+
+[[fixtures]]
+name = "radial pars 25"
+address = "5.193"
+profile = "par-rgbw"
+group = "radial pars"
+id = 325
+
+[[fixtures]]
+name = "radial pars 26"
+address = "5.201"
+profile = "par-rgbw"
+group = "radial pars"
+id = 326
+
+[[fixtures]]
+name = "radial pars 27"
+address = "5.209"
+profile = "par-rgbw"
+group = "radial pars"
+id = 327
+
+[[fixtures]]
+name = "radial pars 28"
+address = "5.217"
+profile = "par-rgbw"
+group = "radial pars"
+id = 328
+
+[[fixtures]]
+name = "radial pars 29"
+address = "5.225"
+profile = "par-rgbw"
+group = "radial pars"
+id = 329
+
+[[fixtures]]
+name = "radial pars 30"
+address = "5.233"
+profile = "par-rgbw"
+group = "radial pars"
+id = 330
+
+[[fixtures]]
+name = "radial pars 31"
+address = "5.241"
+profile = "par-rgbw"
+group = "radial pars"
+id = 331
+
+[[fixtures]]
+name = "LCB246 1"
+profile = "LCB246"
+position = [0.0025, -3.3528]
+id = 401
+address = "10.1"
+size = [5.945, 0.66]
+mode = "48ch"
+
+[[fixtures]]
+name = "LCB246 2"
+profile = "LCB246"
+position = [0.0025, -2.6083]
+id = 402
+size = [5.945, 0.66]
+address = "10.53"
+flip_horizontal = true
+flip_vertical = true
+mode = "48ch"
+
+[[fixtures]]
+name = "LCB246 3"
+profile = "LCB246"
+position = [0.0025, -1.864]
+id = 403
+size = [5.945, 0.66]
+address = "10.105"
+mode = "48ch"
+
+[[fixtures]]
+name = "LCB246 4"
+profile = "LCB246"
+position = [0.0025, -1.1194]
+id = 404
+size = [5.945, 0.66]
+address = "10.157"
+mode = "48ch"
+
+[[fixtures]]
+name = "LCB246 5"
+profile = "LCB246"
+position = [0.0025, -0.3751]
+id = 405
+size = [5.945, 0.66]
+address = "10.209"
+mode = "48ch"
+
+[[fixtures]]
+name = "LCB246 6"
+profile = "LCB246"
+position = [0.0025, 0.3695]
+id = 406
+size = [5.945, 0.66]
+address = "10.261"
+mode = "48ch"
+
+[[fixtures]]
+name = "LCB246 7"
+profile = "LCB246"
+position = [0.0025, 1.1138]
+id = 407
+size = [5.945, 0.66]
+address = "10.313"
+mode = "48ch"
+
+[[fixtures]]
+name = "LCB246 8"
+profile = "LCB246"
+position = [0.0025, 1.8584]
+id = 408
+size = [5.945, 0.66]
+address = "10.365"
+mode = "48ch"
+
+[[fixtures]]
+name = "LCB246 9"
+profile = "LCB246"
+position = [0.0025, 2.6027]
+id = 409
+size = [5.945, 0.66]
+address = "10.417"
+mode = "48ch"
+
+[[fixtures]]
+name = "LCB246 10"
+profile = "LCB246"
+position = [0.0025, 3.3472]
+id = 410
+size = [5.945, 0.66]
+address = "11.1"
+mode = "48ch"
+
+# --- Nodes -------------------------------------------------------------------
+
+# Gets every universe. To choose, list one port for each: ports = [1, 2, 11].
+[[nodes]]
+name = "artnet loopback"
+address = "127.0.0.1"    # Your Art-Net node. 127.0.0.1 goes to `monitor`.
+sync = true
+
+[[nodes]]
+name = "sacn loopback"
+protocol = "sacn"
+address = "127.0.0.1"

@@ -1,0 +1,4 @@
+[[modes]]
+name = "serpentine"
+components = ["g", "r", "b"]
+layout = { type = "matrix", columns = 16, rows = 16, pitch = [60, 60], start = "bottom-left", serpentine = true }

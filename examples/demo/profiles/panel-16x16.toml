@@ -1,0 +1,5 @@
+[[modes]]
+name = "serpentine"
+components = ["r", "g", "b"]
+layout = { type = "matrix", columns = 16, rows = 16, pitch = [60, 60], pixel_size = [60, 60] , serpentine = true }
+response = "linear"

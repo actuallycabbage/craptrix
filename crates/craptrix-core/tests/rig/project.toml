@@ -1,0 +1,146 @@
+# A small rig to try out: `cargo run --release -- run examples/demo/project.toml`
+#
+# Positions are metres, [right, up], with [0, 0] in the middle of the picture.
+# Rotations are degrees anticlockwise. Save while it runs to see changes live.
+
+fps = 40
+
+[sources.main]
+type = "syphon"          # Add name = "Arena" to pick one sender.
+
+[[zones]]
+source = "main"
+size = [16, 9]
+
+# --- Fixtures ----------------------------------------------------------------
+
+# Eight pixel bars in a sunburst. Change the radius and they all follow.
+[[groups]]
+name = "burst"
+member_rotation = 90     # Bars point outwards instead of along the circle.
+arrangement = { type = "circle", radius = 2.2 }
+
+[[fixtures]]
+name = "burst 1"
+address = "1.1"
+profile = "bar-60-rgbw"
+group = "burst"
+
+[[fixtures]]
+name = "burst 2"
+address = "1.241"
+flip_horizontal = true
+profile = "bar-60-rgbw"
+group = "burst"
+
+[[fixtures]]
+name = "burst 3"
+address = "2.1"
+profile = "bar-60-rgbw"
+group = "burst"
+
+[[fixtures]]
+name = "burst 4"
+address = "2.241"
+flip_horizontal = true
+profile = "bar-60-rgbw"
+group = "burst"
+
+[[fixtures]]
+name = "burst 5"
+address = "3.1"
+profile = "bar-60-rgbw"
+group = "burst"
+
+[[fixtures]]
+name = "burst 6"
+address = "3.241"
+flip_horizontal = true
+profile = "bar-60-rgbw"
+group = "burst"
+
+[[fixtures]]
+name = "burst 7"
+address = "4.1"
+profile = "bar-60-rgbw"
+group = "burst"
+
+[[fixtures]]
+name = "burst 8"
+address = "4.241"
+flip_horizontal = true
+profile = "bar-60-rgbw"
+group = "burst"
+
+# LED panels on either side, hung from a group so they move together.
+[[groups]]
+name = "sides"
+position = [0, 1]
+
+[[groups]]
+name = "panel"
+group = "sides"
+arrangement = { type = "line", step = [12, 0] }
+
+[[fixtures]]
+name = "panel 1"
+address = "10.1"
+profile = "panel-16x16"
+group = "panel"
+
+[[fixtures]]
+name = "panel 2"
+address = "20.1"
+profile = "panel-16x16"
+group = "panel"
+
+# Plain DMX pars along the floor, the outer two tilted in.
+[[groups]]
+name = "par"
+position = [0, -4]
+arrangement = { type = "line", step = [2.4, 0] }
+
+[[fixtures]]
+name = "par 1"
+address = "30.1"
+profile = "par-rgbw"
+group = "par"
+rotation = -20
+
+[[fixtures]]
+name = "par 2"
+address = "30.9"
+profile = "par-rgbw"
+group = "par"
+
+[[fixtures]]
+name = "par 3"
+address = "30.17"
+profile = "par-rgbw"
+group = "par"
+
+[[fixtures]]
+name = "par 4"
+address = "30.101"
+profile = "par-rgbw"
+group = "par"
+
+[[fixtures]]
+name = "par 5"
+address = "30.121"
+profile = "par-rgbw"
+group = "par"
+
+[[fixtures]]
+name = "par 6"
+address = "30.141"
+profile = "par-rgbw"
+group = "par"
+rotation = 20
+
+# --- Nodes -------------------------------------------------------------------
+
+# Gets every universe. To choose, list one port for each: ports = [1, 2, 11].
+[[nodes]]
+name = "pixels"
+address = "127.0.0.1"    # Your Art-Net node. 127.0.0.1 goes to `monitor`.

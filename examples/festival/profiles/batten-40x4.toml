@@ -1,0 +1,5 @@
+# A 1.24 m batten, 40 pixels long and 4 across, which fills a universe but for
+# its last 32 channels. Sizes are in millimetres.
+[[modes]]
+components = ["r", "g", "b"]
+layout = { type = "matrix", columns = 40, rows = 4, pitch = [31, 22.5] }

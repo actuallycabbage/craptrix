@@ -1,0 +1,4 @@
+# A 1 m bar of 60 SK6812-style RGBW LEDs. Sizes are in millimetres.
+[[modes]]
+components = ["g", "r", "b", "w"]
+layout = { type = "line", count = 60, pitch = 16.67, pixel_size = [16.67, 12] }
